@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureWeb Pro - Web Security Demonstration - Made by Hitansh Parikh - 23CS054</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                <i class="fas fa-shield-alt me-2"></i>
+                SecureWeb Pro
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" onclick="showSection('home')">
+                            <i class="fas fa-home me-1"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#authentication" onclick="showSection('authentication')">
+                            <i class="fas fa-user-lock me-1"></i>
+                            Authentication
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#encryption" onclick="showSection('encryption')">
+                            <i class="fas fa-key me-1"></i>
+                            Encryption
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#xss-protection" onclick="showSection('xss-protection')">
+                            <i class="fas fa-bug me-1"></i>
+                            XSS Protection
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sql-injection" onclick="showSection('sql-injection')">
+                            <i class="fas fa-database me-1"></i>
+                            SQL Injection
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#security-audit" onclick="showSection('security-audit')">
+                            <i class="fas fa-search me-1"></i>
+                            Security Audit
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <!-- Security Status -->
+                    <div class="security-status me-3">
+                        <span class="badge bg-success" id="securityStatus">
+                            <i class="fas fa-shield-alt me-1"></i>
+                            Secure
+                        </span>
+                    </div>
+                    
+                    <!-- User Info -->
+                    <div class="user-info" id="userInfo">
+                        <button class="btn btn-outline-light btn-sm" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt me-1"></i>
+                            Login
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-9 main-content">
+                <!-- Home Section -->
+                <div id="homeSection" class="section active">
+                    <!-- Hero Section -->
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <h1 class="display-4 fw-bold text-gradient">
+                                Web Security Demonstration
+                            </h1>
+                            <p class="lead">
+                                Comprehensive web security implementation with authentication, encryption, and protection mechanisms
+                            </p>
+                            <div class="attribution-badge">
+                                Made by Hitansh Parikh - 23CS054
+                            </div>
+                            <div class="hero-actions mt-4">
+                                <button class="btn btn-primary btn-lg me-3" onclick="showSection('authentication')">
+                                    <i class="fas fa-user-lock me-2"></i>
+                                    Authentication Demo
+                                </button>
+                                <button class="btn btn-outline-primary btn-lg" onclick="showSection('encryption')">
+                                    <i class="fas fa-key me-2"></i>
+                                    Encryption Tools
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://via.placeholder.com/500x300/dc3545/ffffff?text=SecureWeb+Pro" alt="SecureWeb Pro" class="img-fluid">
+                        </div>
+                    </div>
+                    
+                    <!-- Security Features -->
+                    <div class="features-section">
+                        <h2 class="section-title">
+                            <i class="fas fa-shield-alt me-2"></i>
+                            Security Features
+                        </h2>
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <div class="feature-card">
+                                    <div class="feature-icon bg-primary">
+                                        <i class="fas fa-user-shield"></i>
+                                    </div>
+                                    <h5>Authentication</h5>
+                                    <p>Secure user authentication with password hashing, session management, and multi-factor authentication.</p>
+                                    <button class="btn btn-primary btn-sm" onclick="showSection('authentication')">
+                                        Explore <i class="fas fa-arrow-right ms-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-4">
+                                <div class="feature-card">
+                                    <div class="feature-icon bg-success">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <h5>Encryption</h5>
+                                    <p>Data encryption and decryption using various algorithms including AES, RSA, and hash functions.</p>
+                                    <button class="btn btn-success btn-sm" onclick="showSection('encryption')">
+                                        Explore <i class="fas fa-arrow-right ms-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-4">
+                                <div class="feature-card">
+                                    <div class="feature-icon bg-warning">
+                                        <i class="fas fa-bug"></i>
+                                    </div>
+                                    <h5>XSS Protection</h5>
+                                    <p>Cross-Site Scripting prevention with input sanitization and output encoding techniques.</p>
+                                    <button class="btn btn-warning btn-sm" onclick="showSection('xss-protection')">
+                                        Explore <i class="fas fa-arrow-right ms-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-4">
+                                <div class="feature-card">
+                                    <div class="feature-icon bg-danger">
+                                        <i class="fas fa-database"></i>
+                                    </div>
+                                    <h5>SQL Injection</h5>
+                                    <p>SQL injection prevention using prepared statements, parameterized queries, and input validation.</p>
+                                    <button class="btn btn-danger btn-sm" onclick="showSection('sql-injection')">
+                                        Explore <i class="fas fa-arrow-right ms-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-4">
+                                <div class="feature-card">
+                                    <div class="feature-icon bg-info">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                    <h5>Security Audit</h5>
+                                    <p>Comprehensive security scanning and vulnerability assessment tools for web applications.</p>
+                                    <button class="btn btn-info btn-sm" onclick="showSection('security-audit')">
+                                        Explore <i class="fas fa-arrow-right ms-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-4">
+                                <div class="feature-card">
+                                    <div class="feature-icon bg-secondary">
+                                        <i class="fas fa-certificate"></i>
+                                    </div>
+                                    <h5>SSL/TLS</h5>
+                                    <p>Secure communication with SSL/TLS certificates and HTTPS implementation best practices.</p>
+                                    <button class="btn btn-secondary btn-sm" onclick="checkSSLStatus()">
+                                        Check SSL <i class="fas fa-arrow-right ms-1"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Statistics -->
+                    <div class="stats-section">
+                        <div class="row">
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-success">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3 id="securityScore">98%</h3>
+                                        <p>Security Score</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-primary">
+                                        <i class="fas fa-user-check"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3 id="authenticatedUsers">1,234</h3>
+                                        <p>Secure Users</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-warning">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3 id="blockedThreats">5,678</h3>
+                                        <p>Threats Blocked</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-3 col-sm-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon bg-info">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3 id="encryptedSessions">99.9%</h3>
+                                        <p>Encrypted</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Authentication Section -->
+                <div id="authenticationSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-user-lock me-2"></i>Authentication & Authorization</h2>
+                        <p class="text-muted">Secure user authentication and session management</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="security-panel">
+                                <h5><i class="fas fa-key me-2"></i>Password Security</h5>
+                                <div class="password-tester">
+                                    <div class="mb-3">
+                                        <label for="passwordInput" class="form-label">Test Password Strength</label>
+                                        <div class="input-group">
+                                            <input type="password" class="form-control" id="passwordInput" placeholder="Enter password">
+                                            <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility()">
+                                                <i class="fas fa-eye" id="passwordToggleIcon"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="password-strength" id="passwordStrength">
+                                        <div class="strength-meter">
+                                            <div class="strength-bar" id="strengthBar"></div>
+                                        </div>
+                                        <div class="strength-text" id="strengthText">Enter a password to check strength</div>
+                                    </div>
+                                    <div class="password-requirements mt-3">
+                                        <h6>Password Requirements:</h6>
+                                        <ul class="requirements-list" id="requirementsList">
+                                            <li class="requirement" data-requirement="length">At least 8 characters</li>
+                                            <li class="requirement" data-requirement="uppercase">At least 1 uppercase letter</li>
+                                            <li class="requirement" data-requirement="lowercase">At least 1 lowercase letter</li>
+                                            <li class="requirement" data-requirement="number">At least 1 number</li>
+                                            <li class="requirement" data-requirement="special">At least 1 special character</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="hash-generator mt-4">
+                                    <h6><i class="fas fa-hash me-2"></i>Password Hashing</h6>
+                                    <div class="mb-3">
+                                        <input type="text" class="form-control" id="hashInput" placeholder="Enter text to hash">
+                                    </div>
+                                    <div class="mb-3">
+                                        <select class="form-select" id="hashAlgorithm">
+                                            <option value="sha256">SHA-256</option>
+                                            <option value="sha1">SHA-1</option>
+                                            <option value="md5">MD5</option>
+                                        </select>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="generateHash()">
+                                        <i class="fas fa-cogs me-2"></i>Generate Hash
+                                    </button>
+                                    <div class="hash-result mt-3" id="hashResult"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="security-panel">
+                                <h5><i class="fas fa-mobile-alt me-2"></i>Two-Factor Authentication</h5>
+                                <div class="two-factor-setup">
+                                    <div class="qr-code-section text-center mb-4">
+                                        <div class="qr-placeholder">
+                                            <i class="fas fa-qrcode fa-4x text-muted mb-3"></i>
+                                            <p>Scan QR Code with Authenticator App</p>
+                                            <button class="btn btn-success btn-sm" onclick="generateQRCode()">
+                                                <i class="fas fa-sync me-2"></i>Generate QR Code
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="verification-code">
+                                        <label for="verificationCode" class="form-label">Verification Code</label>
+                                        <div class="input-group mb-3">
+                                            <input type="text" class="form-control text-center" id="verificationCode" 
+                                                   placeholder="000000" maxlength="6">
+                                            <button class="btn btn-primary" onclick="verifyTwoFactor()">
+                                                <i class="fas fa-check me-2"></i>Verify
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="backup-codes">
+                                        <h6><i class="fas fa-key me-2"></i>Backup Codes</h6>
+                                        <div class="backup-codes-list" id="backupCodes">
+                                            <button class="btn btn-outline-secondary btn-sm" onclick="generateBackupCodes()">
+                                                Generate Backup Codes
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Session Management -->
+                    <div class="security-panel mt-4">
+                        <h5><i class="fas fa-clock me-2"></i>Session Management</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="session-info">
+                                    <h6>Current Session</h6>
+                                    <table class="table table-sm">
+                                        <tbody>
+                                            <tr>
+                                                <td>Session ID:</td>
+                                                <td><code id="sessionId">Not authenticated</code></td>
+                                            </tr>
+                                            <tr>
+                                                <td>Login Time:</td>
+                                                <td id="loginTime">N/A</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Last Activity:</td>
+                                                <td id="lastActivity">N/A</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Expires:</td>
+                                                <td id="sessionExpiry">N/A</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="session-controls">
+                                    <h6>Session Controls</h6>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-warning" onclick="extendSession()">
+                                            <i class="fas fa-clock me-2"></i>Extend Session
+                                        </button>
+                                        <button class="btn btn-danger" onclick="terminateSession()">
+                                            <i class="fas fa-sign-out-alt me-2"></i>Terminate Session
+                                        </button>
+                                        <button class="btn btn-info" onclick="viewAllSessions()">
+                                            <i class="fas fa-list me-2"></i>View All Sessions
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Encryption Section -->
+                <div id="encryptionSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-key me-2"></i>Data Encryption & Decryption</h2>
+                        <p class="text-muted">Secure data protection using various encryption algorithms</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="security-panel">
+                                <h5><i class="fas fa-lock me-2"></i>Text Encryption</h5>
+                                <div class="encryption-tool">
+                                    <div class="mb-3">
+                                        <label for="plainText" class="form-label">Plain Text</label>
+                                        <textarea class="form-control" id="plainText" rows="4" 
+                                                  placeholder="Enter text to encrypt"></textarea>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="encryptionKey" class="form-label">Encryption Key</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" id="encryptionKey" 
+                                                   placeholder="Enter encryption key">
+                                            <button class="btn btn-outline-secondary" onclick="generateEncryptionKey()">
+                                                <i class="fas fa-random me-2"></i>Generate
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="encryptionAlgorithm" class="form-label">Algorithm</label>
+                                        <select class="form-select" id="encryptionAlgorithm">
+                                            <option value="aes">AES-256-GCM</option>
+                                            <option value="des">DES (Not Recommended)</option>
+                                            <option value="rsa">RSA-2048</option>
+                                            <option value="blowfish">Blowfish</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="encryption-buttons mb-3">
+                                        <button class="btn btn-primary me-2" onclick="encryptText()">
+                                            <i class="fas fa-lock me-2"></i>Encrypt
+                                        </button>
+                                        <button class="btn btn-secondary" onclick="decryptText()">
+                                            <i class="fas fa-unlock me-2"></i>Decrypt
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="encryptedText" class="form-label">Encrypted Text</label>
+                                        <textarea class="form-control" id="encryptedText" rows="4" 
+                                                  placeholder="Encrypted text will appear here" readonly></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="security-panel">
+                                <h5><i class="fas fa-file-alt me-2"></i>File Encryption</h5>
+                                <div class="file-encryption-tool">
+                                    <div class="mb-3">
+                                        <label for="fileInput" class="form-label">Select File</label>
+                                        <input type="file" class="form-control" id="fileInput">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="fileEncryptionKey" class="form-label">File Encryption Key</label>
+                                        <div class="input-group">
+                                            <input type="password" class="form-control" id="fileEncryptionKey" 
+                                                   placeholder="Enter file encryption key">
+                                            <button class="btn btn-outline-secondary" onclick="generateFileKey()">
+                                                <i class="fas fa-key me-2"></i>Generate
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="file-encryption-buttons mb-3">
+                                        <button class="btn btn-success me-2" onclick="encryptFile()">
+                                            <i class="fas fa-shield-alt me-2"></i>Encrypt File
+                                        </button>
+                                        <button class="btn btn-warning" onclick="decryptFile()">
+                                            <i class="fas fa-unlock-alt me-2"></i>Decrypt File
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="file-status" id="fileStatus">
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-info-circle me-2"></i>
+                                            Select a file and provide an encryption key to begin
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Digital Signature -->
+                                <div class="digital-signature mt-4">
+                                    <h6><i class="fas fa-signature me-2"></i>Digital Signature</h6>
+                                    <div class="mb-3">
+                                        <textarea class="form-control" id="signatureText" rows="3" 
+                                                  placeholder="Enter text to sign"></textarea>
+                                    </div>
+                                    <div class="signature-buttons">
+                                        <button class="btn btn-primary btn-sm me-2" onclick="generateSignature()">
+                                            <i class="fas fa-pen me-2"></i>Sign
+                                        </button>
+                                        <button class="btn btn-success btn-sm" onclick="verifySignature()">
+                                            <i class="fas fa-check me-2"></i>Verify
+                                        </button>
+                                    </div>
+                                    <div class="signature-result mt-3" id="signatureResult"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- XSS Protection Section -->
+                <div id="xss-protectionSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-bug me-2"></i>Cross-Site Scripting (XSS) Protection</h2>
+                        <p class="text-muted">Demonstration of XSS vulnerabilities and protection mechanisms</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="security-panel danger-panel">
+                                <h5><i class="fas fa-exclamation-triangle me-2"></i>XSS Vulnerability Demo</h5>
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-shield-alt me-2"></i>
+                                    This is a controlled environment for educational purposes
+                                </div>
+                                
+                                <div class="xss-demo">
+                                    <div class="mb-3">
+                                        <label for="userInput" class="form-label">User Input (Potentially Dangerous)</label>
+                                        <textarea class="form-control" id="userInput" rows="3" 
+                                                  placeholder="Enter input to test XSS vulnerability"></textarea>
+                                    </div>
+                                    
+                                    <div class="demo-buttons mb-3">
+                                        <button class="btn btn-danger me-2" onclick="demonstrateXSS()">
+                                            <i class="fas fa-bug me-2"></i>Execute (Vulnerable)
+                                        </button>
+                                        <button class="btn btn-success" onclick="demonstrateSafeXSS()">
+                                            <i class="fas fa-shield-alt me-2"></i>Execute (Protected)
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="output-section">
+                                        <h6>Vulnerable Output:</h6>
+                                        <div class="vulnerable-output" id="vulnerableOutput">
+                                            <!-- Vulnerable output will be inserted here -->
+                                        </div>
+                                        
+                                        <h6 class="mt-3">Protected Output:</h6>
+                                        <div class="protected-output" id="protectedOutput">
+                                            <!-- Protected output will be inserted here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="security-panel">
+                                <h5><i class="fas fa-shield-alt me-2"></i>XSS Prevention Techniques</h5>
+                                
+                                <div class="prevention-techniques">
+                                    <div class="technique-card">
+                                        <h6><i class="fas fa-filter me-2"></i>Input Sanitization</h6>
+                                        <p>Remove or encode dangerous characters from user input</p>
+                                        <div class="mb-3">
+                                            <input type="text" class="form-control" id="sanitizeInput" 
+                                                   placeholder="Enter text to sanitize">
+                                        </div>
+                                        <button class="btn btn-primary btn-sm" onclick="sanitizeInput()">
+                                            Sanitize Input
+                                        </button>
+                                        <div class="sanitize-result mt-2" id="sanitizeResult"></div>
+                                    </div>
+                                    
+                                    <div class="technique-card mt-3">
+                                        <h6><i class="fas fa-code me-2"></i>Output Encoding</h6>
+                                        <p>Encode output to prevent script execution</p>
+                                        <div class="mb-3">
+                                            <input type="text" class="form-control" id="encodeInput" 
+                                                   placeholder="Enter text to encode">
+                                        </div>
+                                        <button class="btn btn-success btn-sm" onclick="encodeOutput()">
+                                            Encode Output
+                                        </button>
+                                        <div class="encode-result mt-2" id="encodeResult"></div>
+                                    </div>
+                                    
+                                    <div class="technique-card mt-3">
+                                        <h6><i class="fas fa-cog me-2"></i>Content Security Policy</h6>
+                                        <p>CSP header configuration</p>
+                                        <div class="csp-config">
+                                            <textarea class="form-control" rows="3" readonly>
+Content-Security-Policy: default-src 'self'; 
+script-src 'self' 'unsafe-inline'; 
+style-src 'self' 'unsafe-inline';
+                                            </textarea>
+                                        </div>
+                                        <button class="btn btn-info btn-sm mt-2" onclick="validateCSP()">
+                                            <i class="fas fa-check me-2"></i>Validate CSP
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SQL Injection Section -->
+                <div id="sql-injectionSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-database me-2"></i>SQL Injection Prevention</h2>
+                        <p class="text-muted">Demonstration of SQL injection vulnerabilities and prevention techniques</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="security-panel danger-panel">
+                                <h5><i class="fas fa-exclamation-triangle me-2"></i>SQL Injection Demo</h5>
+                                <div class="alert alert-danger">
+                                    <i class="fas fa-database me-2"></i>
+                                    Educational demonstration - No real database connections
+                                </div>
+                                
+                                <div class="sql-demo">
+                                    <div class="mb-3">
+                                        <label for="username" class="form-label">Username</label>
+                                        <input type="text" class="form-control" id="username" 
+                                               placeholder="Enter username">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="password" 
+                                               placeholder="Enter password">
+                                    </div>
+                                    
+                                    <div class="demo-buttons mb-3">
+                                        <button class="btn btn-danger me-2" onclick="demonstrateSQLInjection()">
+                                            <i class="fas fa-bug me-2"></i>Vulnerable Query
+                                        </button>
+                                        <button class="btn btn-success" onclick="demonstrateSafeSQL()">
+                                            <i class="fas fa-shield-alt me-2"></i>Protected Query
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="query-display">
+                                        <h6>Generated SQL Query:</h6>
+                                        <div class="sql-query" id="sqlQuery">
+                                            <code>SELECT * FROM users WHERE username = '' AND password = ''</code>
+                                        </div>
+                                        
+                                        <h6 class="mt-3">Query Result:</h6>
+                                        <div class="query-result" id="queryResult">
+                                            No query executed yet
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="security-panel">
+                                <h5><i class="fas fa-shield-alt me-2"></i>SQL Injection Prevention</h5>
+                                
+                                <div class="prevention-methods">
+                                    <div class="method-card">
+                                        <h6><i class="fas fa-code me-2"></i>Prepared Statements</h6>
+                                        <p>Use parameterized queries to separate SQL logic from data</p>
+                                        <div class="code-example">
+                                            <pre><code>// PHP Example - Prepared Statement
+$stmt = $pdo->prepare("SELECT * FROM users WHERE username = ? AND password = ?");
+$stmt->execute([$username, $password]);</code></pre>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="method-card mt-3">
+                                        <h6><i class="fas fa-filter me-2"></i>Input Validation</h6>
+                                        <p>Validate and sanitize all user inputs</p>
+                                        <div class="validation-demo">
+                                            <input type="text" class="form-control mb-2" id="validateInput" 
+                                                   placeholder="Enter input to validate">
+                                            <button class="btn btn-primary btn-sm" onclick="validateSQLInput()">
+                                                Validate Input
+                                            </button>
+                                            <div class="validation-result mt-2" id="validationResult"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="method-card mt-3">
+                                        <h6><i class="fas fa-user-shield me-2"></i>Least Privilege</h6>
+                                        <p>Database user permissions configuration</p>
+                                        <div class="privilege-config">
+                                            <textarea class="form-control" rows="4" readonly>
+-- Database User Permissions
+GRANT SELECT, INSERT, UPDATE ON app_users TO 'app_user'@'localhost';
+REVOKE ALL PRIVILEGES ON mysql.* FROM 'app_user'@'localhost';
+REVOKE DROP, CREATE, ALTER ON *.* FROM 'app_user'@'localhost';
+                                            </textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Audit Section -->
+                <div id="security-auditSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-search me-2"></i>Security Audit & Vulnerability Assessment</h2>
+                        <p class="text-muted">Comprehensive security scanning and assessment tools</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="security-panel">
+                                <h5><i class="fas fa-radar-alt me-2"></i>Security Scanner</h5>
+                                
+                                <div class="scanner-controls mb-4">
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <input type="url" class="form-control" id="scanUrl" 
+                                                   placeholder="Enter URL to scan (e.g., https://example.com)">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <select class="form-select" id="scanType">
+                                                <option value="quick">Quick Scan</option>
+                                                <option value="comprehensive">Comprehensive Scan</option>
+                                                <option value="custom">Custom Scan</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="scan-options mt-3">
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" id="scanSSL" checked>
+                                            <label class="form-check-label" for="scanSSL">SSL/TLS</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" id="scanHeaders" checked>
+                                            <label class="form-check-label" for="scanHeaders">Security Headers</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" id="scanXSS" checked>
+                                            <label class="form-check-label" for="scanXSS">XSS Vulnerabilities</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" id="scanSQL" checked>
+                                            <label class="form-check-label" for="scanSQL">SQL Injection</label>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary mt-3" onclick="startSecurityScan()">
+                                        <i class="fas fa-play me-2"></i>Start Security Scan
+                                    </button>
+                                </div>
+                                
+                                <div class="scan-progress" id="scanProgress" style="display: none;">
+                                    <h6>Scanning Progress</h6>
+                                    <div class="progress mb-3">
+                                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                             id="progressBar" style="width: 0%"></div>
+                                    </div>
+                                    <div class="current-scan" id="currentScan">Initializing scan...</div>
+                                </div>
+                                
+                                <div class="scan-results" id="scanResults">
+                                    <!-- Scan results will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="security-panel">
+                                <h5><i class="fas fa-chart-pie me-2"></i>Security Dashboard</h5>
+                                
+                                <div class="security-metrics">
+                                    <div class="metric-item">
+                                        <div class="metric-label">Overall Security Score</div>
+                                        <div class="metric-value">
+                                            <div class="score-circle" data-score="85">
+                                                <span class="score-text">85%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="metrics-list mt-4">
+                                        <div class="metric-row">
+                                            <span class="metric-name">SSL Certificate</span>
+                                            <span class="badge bg-success">Valid</span>
+                                        </div>
+                                        <div class="metric-row">
+                                            <span class="metric-name">Security Headers</span>
+                                            <span class="badge bg-warning">Partial</span>
+                                        </div>
+                                        <div class="metric-row">
+                                            <span class="metric-name">XSS Protection</span>
+                                            <span class="badge bg-success">Enabled</span>
+                                        </div>
+                                        <div class="metric-row">
+                                            <span class="metric-name">CSRF Protection</span>
+                                            <span class="badge bg-success">Enabled</span>
+                                        </div>
+                                        <div class="metric-row">
+                                            <span class="metric-name">Input Validation</span>
+                                            <span class="badge bg-info">Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="recent-threats mt-4">
+                                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Recent Threats</h6>
+                                    <div class="threat-list">
+                                        <div class="threat-item">
+                                            <div class="threat-type">XSS Attempt</div>
+                                            <div class="threat-time">2 hours ago</div>
+                                            <div class="threat-status blocked">Blocked</div>
+                                        </div>
+                                        <div class="threat-item">
+                                            <div class="threat-type">SQL Injection</div>
+                                            <div class="threat-time">5 hours ago</div>
+                                            <div class="threat-status blocked">Blocked</div>
+                                        </div>
+                                        <div class="threat-item">
+                                            <div class="threat-type">Brute Force</div>
+                                            <div class="threat-time">1 day ago</div>
+                                            <div class="threat-status blocked">Blocked</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-3 sidebar">
+                <!-- Security Status Widget -->
+                <div class="security-widget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-shield-alt me-2"></i>Security Status</h5>
+                    </div>
+                    <div class="security-level">
+                        <div class="level-indicator high">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>HIGH</span>
+                        </div>
+                        <div class="level-description">
+                            All security measures are active and functioning properly
+                        </div>
+                    </div>
+                    
+                    <div class="security-checklist">
+                        <div class="check-item">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            SSL/TLS Encryption
+                        </div>
+                        <div class="check-item">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            XSS Protection
+                        </div>
+                        <div class="check-item">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            CSRF Protection
+                        </div>
+                        <div class="check-item">
+                            <i class="fas fa-exclamation-circle text-warning me-2"></i>
+                            Security Headers
+                        </div>
+                        <div class="check-item">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Input Validation
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security Tools Widget -->
+                <div class="tools-widget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-tools me-2"></i>Security Tools</h5>
+                    </div>
+                    <div class="tools-list">
+                        <button class="tool-btn" onclick="showPasswordGenerator()">
+                            <i class="fas fa-key me-2"></i>Password Generator
+                        </button>
+                        <button class="tool-btn" onclick="showHashGenerator()">
+                            <i class="fas fa-hash me-2"></i>Hash Generator
+                        </button>
+                        <button class="tool-btn" onclick="showEncryptionTool()">
+                            <i class="fas fa-lock me-2"></i>Encryption Tool
+                        </button>
+                        <button class="tool-btn" onclick="showVulnerabilityScanner()">
+                            <i class="fas fa-search me-2"></i>Vulnerability Scanner
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Security Tips Widget -->
+                <div class="tips-widget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-lightbulb me-2"></i>Security Tips</h5>
+                    </div>
+                    <div class="tips-content">
+                        <div class="tip-item">
+                            <h6>Strong Passwords</h6>
+                            <p>Use at least 12 characters with a mix of uppercase, lowercase, numbers, and symbols.</p>
+                        </div>
+                        <div class="tip-item">
+                            <h6>Two-Factor Authentication</h6>
+                            <p>Enable 2FA on all important accounts for an extra layer of security.</p>
+                        </div>
+                        <div class="tip-item">
+                            <h6>Regular Updates</h6>
+                            <p>Keep your software and systems updated with the latest security patches.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-sign-in-alt me-2"></i>
+                        Secure Login
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginUsername" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="loginUsername" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="performLogin()">
+                        <i class="fas fa-sign-in-alt me-2"></i>
+                        Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notifications Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- CryptoJS Library for encryption -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
